@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="GFCharacterRule" load_steps=3 format=3 uid="uid://rqco034hhl2e"]
+
+[ext_resource type="Script" uid="uid://cnvforrl255q0" path="res://pawn/character/script/character_rule.gd" id="1_6jnby"]
+[ext_resource type="PackedScene" uid="uid://uu2riemousgk" path="res://pawn/character/soldier/model/soldier.glb" id="1_366ok"]
+
+[resource]
+script = ExtResource("1_6jnby")
+id = &"soldier"
+name = "Soldier"
+model = ExtResource("1_366ok")
+metadata/_custom_type_script = "uid://cnvforrl255q0"

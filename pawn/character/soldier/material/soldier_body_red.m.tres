@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" load_steps=7 format=3 uid="uid://by5ijfktlp42j"]
+
+[ext_resource type="Material" uid="uid://bmgskggfkbssl" path="res://pawn/character/soldier/material/soldier_body_blue.m.tres" id="1_pglvm"]
+[ext_resource type="Shader" uid="uid://dcrgl3stemswu" path="res://pawn/shader/character_shader.gdshader" id="1_vaed2"]
+[ext_resource type="Texture2D" uid="uid://d3bm4a0pbsxay" path="res://pawn/character/soldier/texture/soldier_red.tga" id="2_2iu4r"]
+[ext_resource type="Texture2D" uid="uid://dptcr82y6ex1m" path="res://pawn/character/shared/texture/character_lightwarp.tga" id="3_pglvm"]
+[ext_resource type="Texture2D" uid="uid://dge3uxrc7b4dx" path="res://pawn/character/soldier/texture/soldier_normal.tga" id="4_j5x0q"]
+[ext_resource type="Texture2D" uid="uid://buyycpu73q146" path="res://pawn/character/soldier/texture/soldier_exponent.tga" id="5_5s31w"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_vaed2")
+shader_parameter/diffuse_texture = ExtResource("2_2iu4r")
+shader_parameter/diffuse_color = Color(1, 1, 1, 1)
+shader_parameter/lightwarp = ExtResource("3_pglvm")
+shader_parameter/normal_texture = ExtResource("4_j5x0q")
+shader_parameter/normal_strength = 1.0
+shader_parameter/phong_exponent_texture = ExtResource("5_5s31w")
+shader_parameter/phong = 0.25
+shader_parameter/phong_exponent = 0.25
+shader_parameter/rim_strength = 0.5
+shader_parameter/rim_spread = 6.0
+metadata/material_variants = {
+&"blue": ExtResource("1_pglvm"),
+&"red": null
+}

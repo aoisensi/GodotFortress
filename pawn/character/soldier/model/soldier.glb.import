@@ -1,0 +1,55 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://cf7cj6026n0u8"
+path="res://.godot/imported/soldier.glb-334a97b917f5b140f0b75970a781af64.scn"
+
+[deps]
+
+source_file="res://pawn/character/soldier/model/soldier.glb"
+dest_files=["res://.godot/imported/soldier.glb-334a97b917f5b140f0b75970a781af64.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=Resource("uid://e2a7mdps23ns", "res://pawn/script/model.gd")
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=true
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=24.0
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"soldier_head_red": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://pawn/character/soldier/material/soldier_head.m.tres",
+"use_external/path": "uid://bqu3e3y5jhrfr"
+},
+"soldier_red": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://pawn/character/soldier/material/soldier_body_red.m.tres",
+"use_external/path": "uid://by5ijfktlp42j"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1

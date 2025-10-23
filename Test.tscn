@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://bu0x3doo1ov0k"]
+
+[ext_resource type="Script" uid="uid://dqjv763v88s8e" path="res://pawn/character/script/character.gd" id="1_njov2"]
+[ext_resource type="Resource" uid="uid://rqco034hhl2e" path="res://pawn/character/soldier/soldier.tres" id="2_2au82"]
+
+[node name="Test" type="Node3D"]
+
+[node name="Character" type="CharacterBody3D" parent="."]
+script = ExtResource("1_njov2")
+rule = ExtResource("2_2au82")
+team = 2
+metadata/_custom_type_script = "uid://dqjv763v88s8e"
