@@ -1,12 +1,38 @@
-[gd_scene load_steps=3 format=3 uid="uid://bu0x3doo1ov0k"]
+[gd_scene load_steps=7 format=3 uid="uid://bu0x3doo1ov0k"]
 
 [ext_resource type="Script" uid="uid://dqjv763v88s8e" path="res://pawn/character/script/character.gd" id="1_njov2"]
 [ext_resource type="Resource" uid="uid://rqco034hhl2e" path="res://pawn/character/soldier/soldier.tres" id="2_2au82"]
+[ext_resource type="Script" uid="uid://uac7h41mskq5" path="res://system/controller/player_controller.gd" id="3_2au82"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2au82"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_8tn2x"]
+sky_material = SubResource("ProceduralSkyMaterial_2au82")
+
+[sub_resource type="Environment" id="Environment_aq4fw"]
+background_mode = 2
+sky = SubResource("Sky_8tn2x")
+tonemap_mode = 2
+glow_enabled = true
 
 [node name="Test" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_aq4fw")
 
 [node name="Character" type="CharacterBody3D" parent="."]
 script = ExtResource("1_njov2")
 rule = ExtResource("2_2au82")
-team = 2
+team = 3
 metadata/_custom_type_script = "uid://dqjv763v88s8e"
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+size = Vector3(10, 1, 10)
+
+[node name="GFPlayerController" type="Node" parent="." node_paths=PackedStringArray("pawn")]
+script = ExtResource("3_2au82")
+pawn = NodePath("../Character")
+metadata/_custom_type_script = "uid://uac7h41mskq5"

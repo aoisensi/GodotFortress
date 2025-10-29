@@ -1,11 +1,136 @@
-[gd_resource type="Resource" script_class="GFCharacterRule" load_steps=3 format=3 uid="uid://rqco034hhl2e"]
+[gd_resource type="Resource" script_class="GFCharacterRule" load_steps=19 format=3 uid="uid://rqco034hhl2e"]
 
 [ext_resource type="Script" uid="uid://cnvforrl255q0" path="res://pawn/character/script/character_rule.gd" id="1_6jnby"]
-[ext_resource type="PackedScene" uid="uid://uu2riemousgk" path="res://pawn/character/soldier/model/soldier.glb" id="1_366ok"]
+[ext_resource type="PackedScene" uid="uid://cf7cj6026n0u8" path="res://pawn/character/soldier/model/soldier.glb" id="1_366ok"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_366ok"]
+animation = &"melee_idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rfmmy"]
+animation = &"melee_runcenter"
+use_custom_timeline = true
+timeline_length = 1.0
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_68khs"]
+animation = &"melee_runn"
+use_custom_timeline = true
+timeline_length = 1.0
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fmjn5"]
+animation = &"melee_runne"
+use_custom_timeline = true
+timeline_length = 1.0
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uneuk"]
+animation = &"melee_rune"
+use_custom_timeline = true
+timeline_length = 1.0
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qwukv"]
+animation = &"melee_runse"
+use_custom_timeline = true
+timeline_length = 1.0
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pmhlh"]
+animation = &"melee_runs"
+use_custom_timeline = true
+timeline_length = 1.0
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lhuxp"]
+animation = &"melee_runsw"
+use_custom_timeline = true
+timeline_length = 1.0
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pwucm"]
+animation = &"melee_runw"
+use_custom_timeline = true
+timeline_length = 1.0
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_te50d"]
+animation = &"melee_runnw"
+use_custom_timeline = true
+timeline_length = 1.0
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_u8pao"]
+auto_triangles = false
+blend_point_0/node = SubResource("AnimationNodeAnimation_rfmmy")
+blend_point_0/pos = Vector2(0, 0)
+blend_point_1/node = SubResource("AnimationNodeAnimation_68khs")
+blend_point_1/pos = Vector2(0, -4.8)
+blend_point_2/node = SubResource("AnimationNodeAnimation_fmjn5")
+blend_point_2/pos = Vector2(-3.3941126, -3.3941126)
+blend_point_3/node = SubResource("AnimationNodeAnimation_uneuk")
+blend_point_3/pos = Vector2(-4.8, 2.0981467e-07)
+blend_point_4/node = SubResource("AnimationNodeAnimation_qwukv")
+blend_point_4/pos = Vector2(-3.3941126, 3.3941126)
+blend_point_5/node = SubResource("AnimationNodeAnimation_pmhlh")
+blend_point_5/pos = Vector2(4.1962934e-07, 4.8)
+blend_point_6/node = SubResource("AnimationNodeAnimation_lhuxp")
+blend_point_6/pos = Vector2(3.3941123, 3.3941128)
+blend_point_7/node = SubResource("AnimationNodeAnimation_pwucm")
+blend_point_7/pos = Vector2(4.8, -5.723943e-08)
+blend_point_8/node = SubResource("AnimationNodeAnimation_te50d")
+blend_point_8/pos = Vector2(3.3941133, -3.394112)
+triangles = PackedInt32Array(0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 5, 0, 5, 6, 0, 6, 7, 0, 7, 8, 0, 1, 8)
+min_space = Vector2(-4.8, -4.8)
+max_space = Vector2(4.8, 4.8)
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_nygsg"]
+nodes/Move/node = SubResource("AnimationNodeBlendSpace2D_u8pao")
+nodes/Move/position = Vector2(0, 0)
+node_connections = [&"output", 0, &"Move"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7kiwr"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lwo88"]
+advance_mode = 2
+advance_expression = "anim_velocity"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gk71c"]
+advance_mode = 2
+advance_expression = "not anim_velocity"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_54m23"]
+states/Idle/node = SubResource("AnimationNodeAnimation_366ok")
+states/Idle/position = Vector2(0, 0)
+states/Run/node = SubResource("AnimationNodeBlendTree_nygsg")
+states/Run/position = Vector2(0, 0)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_7kiwr"), "Idle", "Run", SubResource("AnimationNodeStateMachineTransition_lwo88"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_gk71c")]
 
 [resource]
 script = ExtResource("1_6jnby")
 id = &"soldier"
 name = "Soldier"
+max_health = 200
+move_speed = 4.8
 model = ExtResource("1_366ok")
+animation_node = SubResource("AnimationNodeStateMachine_54m23")
 metadata/_custom_type_script = "uid://cnvforrl255q0"
